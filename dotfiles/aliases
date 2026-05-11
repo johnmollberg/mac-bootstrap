@@ -1,0 +1,25 @@
+alias claude-yolo='claude --dangerously-skip-permissions'
+alias projects='cd ~/projects'
+
+gwa() {
+    if [ -z "$1" ]; then
+        echo "usage: gwa <name>" >&2
+        return 1
+    fi
+    local root
+    root=$(git rev-parse --show-toplevel) || return 1
+    local target="$root/.worktree/$1"
+    git -C "$root" worktree add "$target" || return 1
+    cd "$target" || return 1
+}
+
+gwr() {
+    local current main
+    current=$(git rev-parse --show-toplevel) || return 1
+    main=$(git worktree list --porcelain | awk '/^worktree / {print $2; exit}')
+    if [ "$current" = "$main" ]; then
+        echo "gwr: already in main worktree" >&2
+        return 1
+    fi
+    cd "$main" && git worktree remove "$current"
+}

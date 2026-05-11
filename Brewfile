@@ -1,0 +1,20 @@
+# CLI
+brew "awscli"
+brew "defaultbrowser"
+brew "gh"
+brew "mise"
+
+# GUI apps
+cask "1password"
+cask "arc"
+cask "claude"
+cask "claude-code"
+cask "docker-desktop"
+cask "figma"
+cask "ghostty"
+cask "iterm2"
+cask "mailbird"
+cask "rectangle"
+cask "spotify"
+cask "sublime-text"
+cask "visual-studio-code"
